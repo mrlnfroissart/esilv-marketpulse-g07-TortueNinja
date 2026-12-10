@@ -61,3 +61,8 @@ def test_calculate_daily_returns_known_values(aapl_prices):
     result = calculate_daily_returns(aapl_prices)
     assert [row["date"] for row in result] == ["2026-09-02", "2026-09-03"]
     assert [row["value"] for row in result] == pytest.approx([5.0, (110 / 105 - 1) * 100])
+
+
+def test_calculate_period_return_empty_series_raises():
+    with pytest.raises(ValueError):
+        calculate_period_return([])
