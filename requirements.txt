@@ -3,5 +3,7 @@
 yfinance
 dash
 plotly
+
+# Development tools used by the CI (TD13).
 pytest
 ruff

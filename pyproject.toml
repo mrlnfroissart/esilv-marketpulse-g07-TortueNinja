@@ -4,7 +4,8 @@ pythonpath = ["src"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = ["labs", "docs", "Rendu_TP", "Rendus_TP", "evidence", "*.ipynb", "*.md"]
+# Do not lint/format submitted deliverables or Markdown docs (incl. the teacher's lab files).
+extend-exclude = ["Rendu_TP", "Rendus_TP", "*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
