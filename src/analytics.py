@@ -36,3 +36,17 @@ def calculate_base_100(prices):
 
 def calculate_relative_performance(instrument_return, benchmark_return):
     return instrument_return - benchmark_return
+
+
+def calculate_daily_returns(prices):
+    """Close-to-close daily returns in percent, one row per day after the first."""
+    result = []
+    for previous, current in zip(prices, prices[1:], strict=False):
+        result.append(
+            {
+                "date": current["date"],
+                "ticker": current["ticker"],
+                "value": (current["close"] / previous["close"] - 1) * 100,
+            }
+        )
+    return result
