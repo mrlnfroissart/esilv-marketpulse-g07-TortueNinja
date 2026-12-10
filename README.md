@@ -101,3 +101,18 @@ The dashboard never calls a provider and never recalculates a metric.
 ## Evidence
 
 Checkpoint evidence: `evidence/checkpoint-<a|b|c>/<github-username>/`. Lab instructions: [labs/](labs/).
+
+## Continuous integration (TD13)
+
+- `.github/workflows/ci.yml` runs on every pull request: `lint` (ruff), then `test` (pytest) only if lint is green.
+- `.github/workflows/release.yml` runs on every merge into `main`: it calls `ci.yml`, then `scripts/next_version.sh`
+  computes the next SemVer version from the Conventional Commit messages, and the bot pushes an annotated tag.
+
+| PR title starts with | Version bump |
+|---|---|
+| `fix:` | PATCH |
+| `feat:` | MINOR |
+| `feat!:` or `BREAKING CHANGE` | MAJOR |
+| `docs:`, `test:`, `ci:`, `chore:` | no tag |
+
+`main` is protected: merging requires a pull request, an approval and green `lint` and `test` checks.
