@@ -3,6 +3,7 @@ import pytest
 from analytics import (
     align_series,
     calculate_base_100,
+    calculate_daily_returns,
     calculate_period_return,
     calculate_relative_performance,
 )
@@ -54,3 +55,9 @@ def test_align_series_keeps_only_common_dates(aapl_prices):
     aligned_instrument, aligned_benchmark = align_series(aapl_prices, benchmark)
     assert [row["date"] for row in aligned_instrument] == ["2026-09-02", "2026-09-03"]
     assert [row["date"] for row in aligned_benchmark] == ["2026-09-02", "2026-09-03"]
+
+
+def test_calculate_daily_returns_known_values(aapl_prices):
+    result = calculate_daily_returns(aapl_prices)
+    assert [row["date"] for row in result] == ["2026-09-02", "2026-09-03"]
+    assert [row["value"] for row in result] == pytest.approx([5.0, (110 / 105 - 1) * 100])
